@@ -12,7 +12,8 @@
 #include <string>
 #include <filesystem>
 #include <string>
-
+#include <opencv2/opencv.hpp>
+#include <opencv2/calib3d/calib3d.hpp>
 namespace fs = std::filesystem;
 
 #define HAS_FILESYSTEM 0
@@ -204,29 +205,11 @@ namespace utils {
             }else {
                 grayscaleImage = colorImage;
             }
-
-//            #if DEBUG
-//            cv::imshow("gray",grayscaleImage);
-//            cv::waitKey(0);
-//            #endif
-
             if (grayscaleImage.cols != width || grayscaleImage.rows != height) {
                 grayscaleImage = ResizePreserveAspect(grayscaleImage,height,width);
             }
-
-//            #if DEBUG
-//            cv::imshow("gray resized",grayscaleImage);
-//            cv::waitKey(0);
-//            #endif
-
             cv::Mat depth16Image;
             grayscaleImage.convertTo(depth16Image, CV_16U);
-
-//            #if DEBUG
-//            cv::imshow("grey resized 16bits",depth16Image);
-//            cv::waitKey(0);
-//            #endif
-
             if (depth16Image.cols != width || depth16Image.rows != height) {
                 cv::resize(depth16Image, depth16Image, cv::Size(width, height));
             }
@@ -235,13 +218,9 @@ namespace utils {
                 //cv::resize(grayscaleImage, grayscaleImage, cv::Size(COLS, ROWS));
             }
 
-//            #if DEBUG
-//            cv::imshow("resize",depth16Image);
-//            cv::waitKey(0);
-//            #endif
-
             return depth16Image;
         }
+
         cv::Mat GetCvMatAsGray16(std::string path, size_t width , size_t height ) {
             cv::Mat colorImage = cv::imread(path, cv::IMREAD_COLOR);
             return GetCvMatAsGray16(colorImage, width, height);
@@ -259,32 +238,63 @@ namespace utils {
                 grayscaleImage = colorImage;
             }
 
-//            #if DEBUG
-//            cv::imshow("gray",grayscaleImage);
-//            cv::waitKey(0);
-//            #endif
-
             if (grayscaleImage.cols != width || grayscaleImage.rows != height) {
                 grayscaleImage = ResizePreserveAspect(grayscaleImage,height,width);
-                //cv::resize(grayscaleImage, grayscaleImage, cv::Size(COLS, ROWS));
             }
 
-//            #if DEBUG
-//            cv::imshow("resize",grayscaleImage);
-//            cv::waitKey(0);
-//            #endif
-
+         if (grayscaleImage.depth() == CV_16U) {
+             grayscaleImage.convertTo(grayscaleImage, CV_8U, 255.0 / 65535.0);
+            }
             return grayscaleImage;
         }
+
         cv::Mat GetCvMAtAsGray8(std::string path, size_t width , size_t height ) {
             cv::Mat colorImage = cv::imread(path, cv::IMREAD_UNCHANGED);
-//            #if DEBUG
-//            cv::imshow("raw",colorImage);
-//            cv::waitKey(0);
-//            #endif
             return GetCvMatAsGray8(colorImage, width, height);
         }
 
+        cv::Mat GetDisparityMapOpenCV(const cv::Mat& leftGray,const  cv::Mat& rightGray){
+            cv::Mat disparity;
+            cv::Ptr<cv::StereoBM> stereo = cv::StereoBM::create();
+            stereo->compute(leftGray, rightGray, disparity);
+            return disparity;
+        }
+
+        std::vector<std::array<float, 3>> GetPointCloudOpenCV(cv::Mat K,const cv::Mat& leftGray, const cv::Mat& rightGray, float baseline) {
+            // Check if the images are not empty
+            assert( leftGray.empty() || rightGray.empty()) ;
+            assert (K.empty() );
+            assert( leftGray.channels() == 1 && (leftGray.type() == CV_8U || leftGray.type() == CV_16U));
+            assert( rightGray.channels() == 1 && (rightGray.type() == CV_8U || rightGray.type() == CV_16U));
+
+            // Compute disparity map
+            cv::Mat disparity = GetDisparityMapOpenCV(leftGray,rightGray);
+
+            // Create 3D point cloud
+            cv::Mat points;
+            cv::reprojectImageTo3D(disparity, points, K);
+
+            // Extract valid points
+            std::vector<std::array<float, 3>> pointCloud;
+            for (int y = 0; y < points.rows; y++) {
+                for (int x = 0; x < points.cols; x++) {
+                    cv::Vec3f point = points.at<cv::Vec3f>(y, x);
+
+                    // Check for valid disparity
+                    if (point[2] > 0) {
+                        // Convert to 3D coordinates
+                        float x3d = point[0];
+                        float y3d = point[1];
+                        float z3d = point[2];
+                        // Adjust x-coordinate based on baseline
+                        x3d += baseline;
+                        // Add point to the point cloud
+                        pointCloud.push_back({x3d, y3d, z3d});
+                    }
+                }
+            }
+            return pointCloud;
+        }
     }
 
 }

@@ -1,6 +1,15 @@
 ### This program monitors a inbox directory for image files
 - directory inbox
 - image file is processed and result is placed into an outbox directory
+---
+ 
+- sudo apt-get update
+- sudo apt-get install build-essential
+- sudo apt-get install cmake
+- sudo apt-get install libgtest-dev
+- sudo apt-get install nlohmann-json3-dev
+- sudo apt-get install libboost-all-dev
+- sudo apt-get install python3-opencv
 
 Goals
 - Simplicity. A small example code snippet should be enough to get the feel of the library and be ready to use its basic features.
