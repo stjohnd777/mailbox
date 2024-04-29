@@ -7,13 +7,8 @@ find_package(OpenCV CONFIG REQUIRED )
 find_package(Boost REQUIRED  )
 find_package(nlohmann_json REQUIRED)
 
-include_directories(${OpenCV_INCLUDE_DIRS})
-message( STATUS "opencv include: ${OpenCV_INCLUDE_DIRS}" )
-message( STATUS "opencv libs dir: ${OpenCV_LIBRARY_DIRS} ")
-message( STATUS "opencv libs: ${OpenCV_LIBS} ")
-
-
 include_directories(src/include)
+include_directories(src/include/opencv4)
 
 add_library( mailbox
     src/include/image.h
@@ -42,27 +37,23 @@ target_link_libraries(main_shmem_sobel PRIVATE mailbox ${OpenCV_LIBS} ${Boost_LI
 
 
 find_package(GTest REQUIRED  )
-
 include(FetchContent)
 FetchContent_Declare(
         googletest
         URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
 )
 FetchContent_MakeAvailable(googletest)
-
 enable_testing()
 
 add_executable(
-        hello_test
+        tests
         test/test.cc
 )
-
-
 target_link_libraries(
-        hello_test
+        tests
         GTest::gtest_main
         mailbox ${OpenCV_LIBS} ${Boost_LIBRARIES}
 )
 
 include(GoogleTest)
-gtest_discover_tests(hello_test)
+gtest_discover_tests(tests)
