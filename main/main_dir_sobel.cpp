@@ -57,8 +57,8 @@ MailboxParams handleCommandLineOptions(int argc, char** argv){
 }
 
 
-std::string inbox = "/data/inbox";
-std::string outbox = "/data/outbox";
+std::string inbox = "data/inbox";
+std::string outbox = "data/outbox";
 
 
 int main(int argc, char** argv) {

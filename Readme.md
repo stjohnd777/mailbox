@@ -2,7 +2,16 @@
 - directory inbox
 - image file is processed and result is placed into an outbox directory
 ---
+
  
+### We are inotify API, which is a part of the Linux kernel that provides a mechanism for monitoring filesystem events.
+
+- Program Outline
+  - Initialize inotify: Create an inotify instance.
+  - Add Watch: Add a watch to the directory you're interested in.
+  - Event Loop: Continuously read events and process new files.
+---
+
 - sudo apt-get update
 - sudo apt-get install build-essential
 - sudo apt-get install cmake
@@ -11,11 +20,11 @@
 - sudo apt-get install libboost-all-dev
 - sudo apt-get install python3-opencv
 
-Goals
+### Goals
 - Simplicity. A small example code snippet should be enough to get the feel of the library and be ready to use its basic features.
 - Extensibility. A user should be able to extend functionality of the library for collecting and storing information into logs.
 - Performance. The library should have as little performance impact on the user's application as possible.
-
+- The backing persistence layer is intended to be swapable, shared memory for instance
 ### Build
 ```shell
 > gti clone  git@github.com:stjohnd777/mailbox.git 

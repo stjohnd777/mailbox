@@ -9,7 +9,7 @@
 #include "opencv2/highgui.hpp"
 #include <iostream>
 #include <string>
-git branch
+
 #include <string>
 
 namespace fs = std::filesystem;
@@ -25,16 +25,16 @@ namespace fs = std::filesystem;
  * present it stop the main thread
  * @return
  */
-bool isShutDown(const std::string cmdbox) {
-    bool isShutdown = false;
-    const std::string fileName = "shutdown.cmd";
-    fs::path filePath = cmdbox + fs::path::preferred_separator + fileName;
-    if (fs::exists(filePath)) {
-        std::cout << "Shutdown command file found. Initiating shutdown..." << std::endl;
-        isShutdown = true;
-    }
-    return isShutdown;
-}
+//bool isShutDown(const std::string cmdbox) {
+//    bool isShutdown = false;
+//    const std::string fileName = "shutdown.cmd";
+//    fs::path filePath = cmdbox + fs::path::preferred_separator + fileName;
+//    if (fs::exists(filePath)) {
+//        std::cout << "Shutdown command file found. Initiating shutdown..." << std::endl;
+//        isShutdown = true;
+//    }
+//    return isShutdown;
+//}
 
 
 namespace utils {
