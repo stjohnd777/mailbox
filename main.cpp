@@ -1,15 +1,16 @@
 #include <iostream>
 #include <cstdlib>
-#include <unistd.h>
 #include <chrono>
 #include <ctime>
 #include <sstream>
 #include <fstream>
 #include <exception>
-using namespace std;
 
+#include <unistd.h>
 #include <sys/inotify.h>
 #include <poll.h>
+
+using namespace std;
 
 #include <filesystem>
 namespace fs = std::filesystem;
