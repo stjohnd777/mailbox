@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/overman/dev/github/_mycode/mailbox/build/cmake_install.cmake",
+		"/home/overman/dev/github/_mycode/mailbox/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -44,3 +44,14 @@ result is placed into an outbox directory
   - process image when copy is complete
 - process creates file in inbox directory, writes to the file, then closes the file
   - process file when the file is close on write
+
+---
+
+  # Build project (including tests)
+cmake -S . -B build && cmake --build build
+
+# Run all tests
+cd build && ctest --verbose
+
+# Run specific test executable
+./build/tests/gtest_sample

@@ -4,13 +4,34 @@
 #include <ctime>
 #include <sstream>
 #include <fstream>
+
+using namespace std;
+
+//#ifdef _WIN32  
+//#include <windows.h>  
+//#else  
+//#include <unistd.h>  
+//#endif
+
 #include <exception>
 
 #include <unistd.h>
 #include <sys/inotify.h>
 #include <poll.h>
 
-using namespace std;
+//#ifdef __linux__  
+//#include <sys/inotify.h>  
+//#else  
+//#error "inotify is only supported on Linux systems."  
+//#endif
+
+#ifdef _WIN32  
+#include <winsock2.h>  
+#include <ws2tcpip.h>  
+#else  
+#include <poll.h>  
+#endif
+
 
 #include <filesystem>
 namespace fs = std::filesystem;

@@ -1,0 +1,108 @@
+{
+    "C++ Class": {
+        "prefix": "class",
+        "body": [
+            "/**",
+            " * @brief ${1:Brief description}",
+            " */",
+            "class ${2:ClassName} {",
+            "public:",
+            "    ${2:ClassName}();",
+            "    ~${2:ClassName}();",
+            "",
+            "    // Copy constructor and assignment operator",
+            "    ${2:ClassName}(const ${2:ClassName}& other);",
+            "    ${2:ClassName}& operator=(const ${2:ClassName}& other);",
+            "",
+            "    // Move constructor and assignment operator",
+            "    ${2:ClassName}(${2:ClassName}&& other) noexcept;",
+            "    ${2:ClassName}& operator=(${2:ClassName}&& other) noexcept;",
+            "",
+            "private:",
+            "    ${3:// Private members}",
+            "};"
+        ],
+        "description": "C++ class with rule of five"
+    },
+    "C++ Header Guard": {
+        "prefix": "guard",
+        "body": [
+            "#ifndef ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H}",
+            "#define ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H}",
+            "",
+            "${2:// Content}",
+            "",
+            "#endif // ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H}"
+        ],
+        "description": "Header guard"
+    },
+    "C++ Main Function": {
+        "prefix": "main",
+        "body": [
+            "#include <iostream>",
+            "",
+            "int main(int argc, char* argv[]) {",
+            "    ${1:// Your code here}",
+            "    ",
+            "    return 0;",
+            "}"
+        ],
+        "description": "Main function"
+    },
+    "C++ Smart Pointer": {
+        "prefix": "smart",
+        "body": [
+            "std::${1|unique_ptr,shared_ptr,weak_ptr|}<${2:Type}> ${3:name} = std::make_${1}${4:<${2:Type}>}(${5:args});"
+        ],
+        "description": "Smart pointer declaration"
+    },
+    "C++ Vector": {
+        "prefix": "vector",
+        "body": [
+            "std::vector<${1:int}> ${2:name}{${3:}};"
+        ],
+        "description": "Vector declaration"
+    },
+    "C++ For Loop": {
+        "prefix": "for",
+        "body": [
+            "for (${1:auto} ${2:item} : ${3:container}) {",
+            "    ${4:// Process item}",
+            "}"
+        ],
+        "description": "Range-based for loop"
+    },
+    "C++ Lambda": {
+        "prefix": "lambda",
+        "body": [
+            "auto ${1:name} = [${2:capture}](${3:params}) -> ${4:return_type} {",
+            "    ${5:// Lambda body}",
+            "};"
+        ],
+        "description": "Lambda function"
+    },
+    "C++ Try-Catch": {
+        "prefix": "try",
+        "body": [
+            "try {",
+            "    ${1:// Code that might throw}",
+            "} catch (const ${2:std::exception}& ${3:e}) {",
+            "    ${4:// Handle exception}",
+            "    std::cerr << \"Error: \" << ${3:e}.what() << std::endl;",
+            "}"
+        ],
+        "description": "Try-catch block"
+    },
+    "Doxygen Function Comment": {
+        "prefix": "dox",
+        "body": [
+            "/**",
+            " * @brief ${1:Brief description}",
+            " * ",
+            " * @param ${2:param} ${3:Parameter description}",
+            " * @return ${4:Return description}",
+            " */"
+        ],
+        "description": "Doxygen function comment"
+    }
+}

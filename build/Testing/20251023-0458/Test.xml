@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Linux-g++"
+	BuildStamp="20251023-0458-Experimental"
+	Name="overman-Alienware-m15-R7"
+	Generator="ctest-4.1.2"
+	CompilerName="/usr/bin/g++"
+	CompilerVersion="13.3.0"
+	OSName="Linux"
+	Hostname="overman-Alienware-m15-R7"
+	OSRelease="6.14.0-33-generic"
+	OSVersion="#33~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep 19 17:02:30 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="154"
+	ModelName="12th Gen Intel(R) Core(TM) i9-12900H"
+	ProcessorCacheSize="24576"
+	NumberOfLogicalCPU="20"
+	NumberOfPhysicalCPU="14"
+	TotalVirtualMemory="8191"
+	TotalPhysicalMemory="63984"
+	LogicalProcessorsPerPhysical="1"
+	ProcessorClockFrequency="3400"
+	>
+	<Testing>
+		<StartDateTime>Oct 22 22:58 MDT</StartDateTime>
+		<StartTestTime>1761195534</StartTestTime>
+		<TestList/>
+		<EndDateTime>Oct 22 22:58 MDT</EndDateTime>
+		<EndTestTime>1761195534</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>
